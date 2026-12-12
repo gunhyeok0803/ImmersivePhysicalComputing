@@ -39,7 +39,7 @@
   .view { position: relative; margin: 0 8px; height: calc(100dvh - 48px); min-height: 560px; border-radius: var(--radius-cards); overflow: hidden; background: var(--color-carbon-black); color: var(--color-paper-white); }
   .view canvas { display: block; width: 100%; height: 100%; }
   .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(24, 24, 27, .86) 0%, rgba(24, 24, 27, .6) 34%, rgba(24, 24, 27, 0) 58%), linear-gradient(0deg, rgba(24, 24, 27, .75) 0%, rgba(24, 24, 27, 0) 26%); }
-  .nav { position: absolute; left: 40px; top: 24px; background: var(--color-paper-white); color: var(--color-carbon-black); border-radius: var(--radius-navbar); padding: 12px 24px; z-index: 2; }   /* 사용자: 제목은 흰 바로 왼쪽 위 */
+  .nav { position: absolute; left: 40px; top: 28px; z-index: 2; }   /* 사용자: 제목은 바 없이 흰 글씨로 왼쪽 위 (왼쪽은 scrim이 어둡게 깔림) */
   .nav .mark { font-size: 15px; font-weight: 700; letter-spacing: -.009em; white-space: nowrap; }
   .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-buttons); font-size: var(--text-body); letter-spacing: -.009em; white-space: nowrap; }
   .btn.white { background: var(--color-paper-white); color: var(--color-carbon-black); }
