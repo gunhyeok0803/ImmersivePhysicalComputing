@@ -1,6 +1,6 @@
 # ⑥ 나쁜 자세 알림 — 학습 노트
 
-> 12주 · 상태: **진행 중**
+> 12주 · 상태: **완료**
 > 캡처와 영상은 이 폴더에 저장한다. 학습 노트는 내 말로 쓴다.
 
 ## 계획 (LMS에 낸 AI 학습 계획서 2-3)
@@ -33,4 +33,4 @@
 | 2 | 힌트를 요청하고 받은 장면 | `YYYY-MM-DD_2-hint.png` | |
 | 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | [2026-12-06_3-mini.png](2026-12-06_3-mini.png) · [2026-12-06_3-mini-toast.png](2026-12-06_3-mini-toast.png) | ✅ |
 | 4 | 거꾸로 설명 + 지적받은 부분 | `YYYY-MM-DD_4-teachback.png` | |
-| 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | `YYYY-MM-DD_5-applied.png` | |
+| 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-08_browser-alert.png](../../evidence/2026-12-08_browser-alert.png) · [2026-12-08_led-red.jpg](../../evidence/2026-12-08_led-red.jpg) | ✅ |
