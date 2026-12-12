@@ -2,7 +2,7 @@
 
 실감피지컬컴퓨팅 2026-2 텀프로젝트
 
-![의자 트윈 (시뮬레이션): 왼다리 꼬기가 이어져 경고가 뜬 화면](evidence/2026-12-10_twin-simulation.jpg)
+![의자 트윈 (시뮬레이션): 왼다리 꼬기가 이어져 경고가 뜬 화면](evidence/2026-12-12_twin-simulation.jpg)
 
 - 트윈: https://gunhyeok0803.github.io/ImmersivePhysicalComputing/posture-twin.html
 - 보드 없이 보기: https://gunhyeok0803.github.io/ImmersivePhysicalComputing/posture-twin.html?sim
