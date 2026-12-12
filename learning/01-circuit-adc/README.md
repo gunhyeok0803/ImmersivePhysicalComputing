@@ -31,5 +31,5 @@
 | 1 | 시작 전 설명 3줄 (AI 없이 쓴 것) | [2026-11-01_1-before.png](2026-11-01_1-before.png) | ✅ |
 | 2 | 힌트를 요청하고 받은 장면 | [2026-11-01_2-hint.png](2026-11-01_2-hint.png) | ✅ |
 | 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | [2026-11-22_read-4.png](../00-setup/2026-11-22_read-4.png) (센서 4개 숫자 출력) | ✅ |
-| 4 | 거꾸로 설명 + 지적받은 부분 | `YYYY-MM-DD_4-teachback.png` | |
+| 4 | 거꾸로 설명 + 지적받은 부분 | [2026-12-12_4-teachback.png](2026-12-12_4-teachback.png) | ✅ |
 | 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-10_twin-board-good.jpg](../../evidence/2026-12-10_twin-board-good.jpg) | ✅ |

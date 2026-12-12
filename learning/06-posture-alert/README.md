@@ -28,8 +28,8 @@
 
 | # | 장면 | 파일 이름 | 저장 |
 |---|---|---|---|
-| 1 | 시작 전 설명 3줄 (AI 없이 쓴 것) | `YYYY-MM-DD_1-before.png` | |
-| 2 | 힌트를 요청하고 받은 장면 | `YYYY-MM-DD_2-hint.png` | |
+| 1 | 시작 전 설명 3줄 (AI 없이 쓴 것) | [2026-12-04_1-before.png](2026-12-04_1-before.png) | ✅ |
+| 2 | 힌트를 요청하고 받은 장면 | [2026-12-04_2-hint.png](2026-12-04_2-hint.png) | ✅ |
 | 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | [2026-12-06_3-mini.png](2026-12-06_3-mini.png) · [2026-12-06_3-mini-toast.png](2026-12-06_3-mini-toast.png) | ✅ |
-| 4 | 거꾸로 설명 + 지적받은 부분 | `YYYY-MM-DD_4-teachback.png` | |
+| 4 | 거꾸로 설명 + 지적받은 부분 | [2026-12-06_4-teachback.png](2026-12-06_4-teachback.png) | ✅ |
 | 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-08_browser-alert.png](../../evidence/2026-12-08_browser-alert.png) · [2026-12-08_led-red.jpg](../../evidence/2026-12-08_led-red.jpg) | ✅ |
