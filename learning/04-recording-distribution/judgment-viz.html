@@ -306,7 +306,7 @@ const STEPS = [
     note: '사람이 없어도 값이 0까지 안 떨어지고 날마다 달라져서, 합 대신 가장 센 센서 하나로 봐요.' },
   { key: 'lr', no: '②', title: '다리 꼬기', rule: '왼쪽 힘 비중 = 왼 허벅지 ÷ (왼 + 오른)', axis: '왼쪽 힘 비중 →', domain: [0, 1], fmt: d => (d * 100).toFixed(1) + '%', show: PCT,
     postures: ['good', 'cross_left', 'cross_right', 'perch'],
-    cuts: () => [{ x: V3.lrLow, text: `← 왼다리 꼬기 · ${PCT(V3.lrLow)}`, anchor: 'end' }, { x: V3.lrHigh, text: `${PCT(V3.lrHigh)} · 오른다리 꼬기 →`, anchor: 'start' }],
+    cuts: () => [{ x: V3.lrLow, v: `왼쪽 ${PCT(V3.lrLow)}`, text: `← 왼다리 꼬기 · 왼쪽 ${PCT(V3.lrLow)}`, anchor: 'end' }, { x: V3.lrHigh, v: `오른쪽 ${PCT(1 - V3.lrHigh)}`, text: `오른쪽 ${PCT(1 - V3.lrHigh)} · 오른다리 꼬기 →`, anchor: 'start' }],   // 오른쪽 비중 = 1 − 왼쪽 비중
     note: '다리를 올린 쪽 허벅지가 떠서 그쪽 비중이 작아져요.' },
   { key: 'fb', no: '③', title: '걸터앉기', rule: '앞쪽 힘 비중 = 허벅지 둘 ÷ 4개 합', axis: '앞쪽 힘 비중 →', domain: [0, 1], fmt: d => (d * 100).toFixed(1) + '%', show: PCT,
     postures: ['good', 'perch'], cuts: () => [{ x: V3.fb, text: `${PCT(V3.fb)} · 걸터앉기 →`, anchor: 'start' }],
@@ -352,7 +352,7 @@ function drawSteps() {
     const box = document.createElement('div');
     box.className = 'step';
     box.innerHTML = `<div><div class="k">${s.no} ${s.title}</div><h3>${s.rule}</h3><p>${s.note}</p>`
-      + `<b class="v">${s.cuts().map(c => s.show(c.x)).join(' ~ ')}</b><p>이 단계에서 틀린 0.2초 값 ${nWrong}개 / ${rows.length}개</p>`
+      + `<b class="v">${s.cuts().map(c => c.v ?? s.show(c.x)).join(s.key === 'lr' ? ' · ' : ' ~ ')}</b><p>이 단계에서 틀린 0.2초 값 ${nWrong}개 / ${rows.length}개</p>`
       + (live.length ? `<p>평소 값 ${liveSum}개가 이 단계까지 왔어요 (정답이 없어 틀렸는지는 안 셈)</p>` : '') + `</div><div class="chart"></div>`;
     const el = box.querySelector('.chart');
     requestAnimationFrame(() => el.replaceChildren(Plot.plot({
