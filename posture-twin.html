@@ -196,7 +196,7 @@
     </div>
   </section>
   <section class="block rules" id="judge"><div><h2>자세 5가지를<br>방석 압력으로 가려요</h2></div>
-    <div class="vals"><div class="k">판정 기준값</div><div class="r"><span>자리 비움</span><i>가장 센 센서</i><b><em id="jTop">—</em><small> 미만</small></b></div><div class="r"><span>왼다리 꼬기</span><i>왼쪽 힘 비중</i><b><em id="jLRl">—</em><small> 미만</small></b></div><div class="r"><span>오른다리 꼬기</span><i>왼쪽 힘 비중</i><b><em id="jLRr">—</em><small> 초과</small></b></div><div class="r"><span>걸터앉기</span><i>앞쪽 힘 비중</i><b><em id="jFB">—</em><small> 초과</small></b></div><div class="r"><span>바른 자세</span><i></i><b><small>나머지</small></b></div><div class="r"><span>자세 바뀜</span><i>같은 판정</i><b><em id="jHold">—</em><small> 유지</small></b></div></div>
+    <div class="vals"><div class="k">판정 기준값</div><div class="r"><span>자리 비움</span><i>가장 센 센서</i><b><em id="jTop">—</em><small> 미만</small></b></div><div class="r"><span>왼다리 꼬기</span><i>왼쪽 힘 비중</i><b><em id="jLRl">—</em><small> 미만</small></b></div><div class="r"><span>오른다리 꼬기</span><i>오른쪽 힘 비중</i><b><em id="jLRr">—</em><small> 미만</small></b></div><div class="r"><span>걸터앉기</span><i>앞쪽 힘 비중</i><b><em id="jFB">—</em><small> 초과</small></b></div><div class="r"><span>바른 자세</span><i></i><b><small>나머지</small></b></div><div class="r"><span>자세 바뀜</span><i>같은 판정</i><b><em id="jHold">—</em><small> 유지</small></b></div></div>
   </section>
   <section class="block member" id="alert"><div class="mcard"><span class="w">부적절한 자세 알림</span><b id="alertCard">— / 3:00</b></div>
     <div><h3 id="alertTitle">부적절한 자세가 3분 이어지면 알려요</h3>
@@ -424,7 +424,7 @@ function judgePosture([thighL, thighR, hipL, hipR]) {
   const thighs = thighL + thighR;
   const lr = thighs ? thighL / thighs : 0.5;                       // 왼쪽 힘 비중: 두 허벅지 중 왼쪽 (바른 자세 약 0.48 = 48%)
   if (lr < JUDGE.lrLow) return 'cross_left';                       // 왼다리를 올리면 왼 허벅지가 떠서 왼쪽 비중이 작다
-  if (lr > JUDGE.lrHigh) return 'cross_right';                     // 오른다리를 올리면 오른 허벅지가 떠서 왼쪽 비중이 크다
+  if (lr > JUDGE.lrHigh) return 'cross_right';                     // 오른다리를 올리면 오른 허벅지가 떠서 왼쪽 비중이 크다 (= 오른쪽 비중 1 − lr이 0.392 미만, 판정 표에는 오른쪽으로 표시)
   const fb = thighs / (thighs + hipL + hipR);                      // 앞쪽 힘 비중: 방석 전체 중 허벅지 (바른 자세 약 0.55 = 55%)
   if (fb > JUDGE.fb) return 'perch';                               // 무게가 허벅지 쪽으로 쏠리면 걸터앉기
   return 'good';
@@ -453,7 +453,7 @@ function restartAfterGap(now) {
   if (shownKey !== null) shownSince = now;
   resetAlert();
 }
-$('jTop').textContent = JUDGE.top; $('jLRl').textContent = pct(JUDGE.lrLow); $('jLRr').textContent = pct(JUDGE.lrHigh); $('jFB').textContent = pct(JUDGE.fb);   // 판정 기준 표에 표시
+$('jTop').textContent = JUDGE.top; $('jLRl').textContent = pct(JUDGE.lrLow); $('jLRr').textContent = pct(1 - JUDGE.lrHigh); $('jFB').textContent = pct(JUDGE.fb);   // 판정 기준 표에 표시
 $('jHold').textContent = HOLD_MS / 1000 + '초';
 // 자세를 고르면 /posture로 보내고, ESP32가 그 자세 색으로 LED를 켠다
 const POSTURES = [   // 색 = ESP32 LED 색
