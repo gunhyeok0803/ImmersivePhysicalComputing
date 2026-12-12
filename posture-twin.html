@@ -39,7 +39,7 @@
   .view { position: relative; margin: 0 8px; height: calc(100dvh - 48px); min-height: 560px; border-radius: var(--radius-cards); overflow: hidden; background: var(--color-carbon-black); color: var(--color-paper-white); }
   .view canvas { display: block; width: 100%; height: 100%; }
   .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(24, 24, 27, .86) 0%, rgba(24, 24, 27, .6) 34%, rgba(24, 24, 27, 0) 58%), linear-gradient(0deg, rgba(24, 24, 27, .75) 0%, rgba(24, 24, 27, 0) 26%); }
-  .nav { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; background: var(--gradient-coral-glow); border-radius: var(--radius-navbar); padding: 12px 32px; z-index: 2; }   /* 사용자: 검은 바 → 알림 카드와 같은 주황 그라데이션, 길이는 제목에 맞게 */
+  .nav { position: absolute; left: 40px; top: 24px; background: var(--color-paper-white); color: var(--color-carbon-black); border-radius: var(--radius-navbar); padding: 12px 24px; z-index: 2; }   /* 사용자: 제목은 흰 바로 왼쪽 위 */
   .nav .mark { font-size: 15px; font-weight: 700; letter-spacing: -.009em; white-space: nowrap; }
   .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-buttons); font-size: var(--text-body); letter-spacing: -.009em; white-space: nowrap; }
   .btn.white { background: var(--color-paper-white); color: var(--color-carbon-black); }
@@ -48,7 +48,7 @@
   .btn.line { border: 1px solid var(--color-mist-gray); color: var(--color-carbon-black); background: var(--color-paper-white); }
   .btn.lg { padding: 13px 24px; }
   .btn.sm { padding: 7px 14px; font-size: 13px; }
-  .copy { position: absolute; left: 40px; top: 35%; width: 520px; max-width: calc(100% - 80px); pointer-events: none; }
+  .copy { position: absolute; left: 40px; bottom: 28px; width: 560px; max-width: calc(100% - 80px); pointer-events: none; }   /* 사용자: 자세 · 시간 정보 · 버튼을 한 덩어리로 왼쪽 아래 */
   .copy .btns { pointer-events: auto; }
   .check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
   .copy h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -.025em; font-weight: 400; margin-top: 14px; }
@@ -60,7 +60,7 @@
   .simbar button.pick:not(.lit) { box-shadow: inset 0 0 0 1.5px var(--color-paper-white); }   /* 시뮬레이션에서 고른 값, 그 자세로 확정되기 전까지만 */
   .badge { position: absolute; visibility: hidden; pointer-events: none; }
   .val { position: absolute; transform: translate(-50%, -50%); background: rgba(24, 24, 27, .72); border-radius: var(--radius-pills); padding: 3px 8px; color: var(--color-paper-white); font-family: var(--font-nb-international-mono-pro); font-size: var(--text-caption); letter-spacing: -.006em; line-height: 1.5; display: none; pointer-events: none; }
-  .meta { position: absolute; left: 40px; bottom: 28px; display: flex; pointer-events: none; }
+  .meta { display: flex; margin-top: 20px; }
   .meta div { padding: 0 24px; border-left: 1px solid rgba(255, 255, 255, .2); font-size: 13px; color: rgba(255, 255, 255, .6); }
   .meta div:first-child { padding-left: 0; border-left: 0; }
   .meta span.s { display: block; margin-top: 4px; font-size: var(--text-heading-sm); line-height: 1.2; letter-spacing: -.012em; color: var(--color-paper-white); }
@@ -72,8 +72,8 @@
   .pip { position: absolute; right: 24px; top: 88px; width: clamp(160px, 18vw, 320px); aspect-ratio: 6 / 5; border: 1px solid rgba(255, 255, 255, .2); pointer-events: none; }
   .pip span { position: absolute; left: 10px; bottom: 8px; font-size: var(--text-caption); color: rgba(255, 255, 255, .7); }
   .thumbs button.on img { border-color: var(--color-sunrise-coral); }
-  /* 부적절한 자세 화면 경고 (12/7): 메뉴 띠 바로 아래 가운데 */
-  .warn { position: absolute; left: 50%; top: 76px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); z-index: 2; background: var(--color-sunrise-coral); color: var(--color-paper-white); border-radius: var(--radius-cards); padding: 12px 19px; font-size: var(--text-body); text-align: center; box-shadow: var(--shadow-subtle); }
+  /* 부적절한 자세 화면 경고 (12/7): 맨 위 가운데 */
+  .warn { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); z-index: 2; background: var(--color-sunrise-coral); color: var(--color-paper-white); border-radius: var(--radius-cards); padding: 12px 19px; font-size: var(--text-body); text-align: center; box-shadow: var(--shadow-subtle); }
   .warn[hidden] { display: none; }
 
   /* 아래 구역 */
@@ -143,9 +143,9 @@
 
   @media (max-width: 960px) {
     .view { height: 72vh; min-height: 480px; }
-    .copy { left: 24px; top: 26%; }
+    .copy { left: 24px; bottom: 112px; }
+    .nav { left: 24px; top: 16px; }
     .copy h1 { font-size: var(--text-heading-lg); }
-    .meta { left: 24px; bottom: 96px; }
     .thumbs { right: auto; left: 24px; bottom: 16px; }
     .pip { top: 72px; width: 140px; }
     .steps { grid-template-columns: 1fr 1fr; }
@@ -172,11 +172,11 @@
   <nav class="nav"><span class="mark">자세 습관 알림 의자</span></nav>
   <div class="copy">
     <div class="check">✓ <span id="poseSub">지금 자세</span></div>
-    <h1 id="pose">센서 연결 전</h1>
+    <h1 id="pose">—</h1>
+    <div class="meta"><div>센서 값<span class="s" id="status">방 스캔 불러오는 중…</span></div><div>부적절한 자세<span class="s" id="alertMeta">— / 3:00</span></div></div>
     <div class="btns"><a class="btn white lg" href="#conn">센서 연결</a><a class="btn glass lg simToggle" href="#view" data-label="시뮬레이션">시뮬레이션</a></div>
     <div class="simbar" id="simBar"></div>
   </div>
-  <div class="meta"><div>센서 값<span class="s" id="status">방 스캔 불러오는 중…</span></div><div>부적절한 자세<span class="s" id="alertMeta">— / 3:00</span></div></div>
   <div class="warn" id="warn" role="alert" hidden></div>
   <div class="pip" id="pip"><span>앞에서 본 모습</span></div>
   <div class="thumbs"><button id="chairView"><img src="assets/twin-view-chair.jpg" alt="">의자</button><button id="roomView"><img src="assets/twin-view-room.jpg" alt="">방 전체</button></div>
@@ -745,7 +745,7 @@ function stopSim() {
   clearInterval(simTimer); simTimer = null;
   resetAlert(); resetHold();
   setPersonPose(null);                                   // 시뮬레이션 화면을 지우고 처음 상태로
-  $('pose').textContent = '센서 연결 전'; $('poseSub').textContent = '지금 자세'; $('poseMap').textContent = '—';
+  $('pose').textContent = '—'; $('poseSub').textContent = '지금 자세'; $('poseMap').textContent = '—';
   showSim();
 }
 document.querySelectorAll('.simToggle').forEach(a => a.addEventListener('click', () => { if (simTimer) stopSim(); else startSim(); }));
