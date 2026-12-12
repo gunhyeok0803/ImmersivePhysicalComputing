@@ -8,6 +8,7 @@
 - 보드 없이 보기: https://gunhyeok0803.github.io/ImmersivePhysicalComputing/posture-twin.html?sim
 - 시연 영상: (촬영 후 링크)
 - ESP32 소스: [`esp32/main.py`](esp32/main.py)
+- 단계별 사진 · 캡처: [`evidence/`](evidence/README.md)
 
 ## 1. 무엇을 만들었나
 
@@ -53,7 +54,7 @@
 | `esp32/tests/` | 보드 코드 테스트 (PC에서 실행) |
 | `index.html` | 과제 목록 첫 페이지 |
 | `learning/` | 학습 노트 · 측정 기록 · [판정 그래프 페이지](learning/04-recording-distribution/judgment-viz.html) (측정값으로 판정 기준 확인) |
-| `source/posture-chair.blend` · `scripts/` | 의자 모델 Blender 원본 · 의자 모델과 방 스캔(SPZ)을 다듬을 때 쓴 스크립트 |
+| `source/posture-chair.blend` · `scripts/build-chair.py` | 의자 모델 Blender 원본 · 의자 모델을 만든 Blender 스크립트 |
 
 **3D 에셋:** `assets/roomV2.spz` 내 방 직접 스캔 · `assets/posture-chair.glb` Blender로 만든 내 의자 · `assets/posture-person-real.glb` 생성형 AI(Claude Code)가 Blender로 만든 사람 모형
 
