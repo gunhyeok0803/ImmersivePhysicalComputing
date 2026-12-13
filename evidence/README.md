@@ -19,7 +19,7 @@
 | 시연 영상 | `2026-12-13_demo-video.mp4` | 1분 7초, 왼쪽 카메라 · 오른쪽 트윈 화면 녹화를 같은 때 찍어 나란히 붙임: 바른 자세 → 왼다리 꼬기 → 10초 뒤 경고 · 브라우저 알림 → 걸터앉기 → 바른 자세로 돌아옴 알림 → 자리 비움 (알림 시간 시연 10초) |
 | 시뮬레이션 화면 | `2026-12-12_twin-simulation.jpg` | 왼다리 꼬기 + 경고 (README 대표 이미지) |
 | | `2026-12-12_twin-sim-good.jpg` · `-right-warn` · `-perch` · `-empty` | 바른 자세 · 오른다리 꼬기 + 경고 · 걸터앉기 + 경고 · 자리 비움 |
-| | `2026-12-12_twin-sim-page-below.jpg` | 트윈 페이지 아래쪽: 센서 → 판정 → LED · 판정 기준값 · 알림 시간 · 센서 점검 |
+| | `2026-12-13_twin-sim-page-below.jpg` | 트윈 페이지 아래쪽: 센서 → 판정 → LED · 판정 기준값 · 알림 시간 · 센서 점검 |
 | 판정 근거 | `2026-12-12_judgment-graph-page.jpg` | [판정 그래프 페이지](../learning/04-recording-distribution/judgment-viz.html) 전체 |
 
 시뮬레이션 화면은 보드 없이 Pages 트윈(`posture-twin.html?sim`)에 1차 측정 평균값을 넣어 찍었다.

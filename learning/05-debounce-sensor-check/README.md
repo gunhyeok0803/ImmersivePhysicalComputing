@@ -32,4 +32,4 @@
 | 2 | 힌트를 요청하고 받은 장면 | 안 씀 (구현 먼저) | — |
 | 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | `YYYY-MM-DD_3-mini.png` | |
 | 4 | 거꾸로 설명 + 지적받은 부분 | [2026-12-12_4-teachback.png](2026-12-12_4-teachback.png) | ✅ |
-| 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-12_twin-sim-page-below.jpg](../../evidence/2026-12-12_twin-sim-page-below.jpg) | ✅ |
+| 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-13_twin-sim-page-below.jpg](../../evidence/2026-12-13_twin-sim-page-below.jpg) | ✅ |
