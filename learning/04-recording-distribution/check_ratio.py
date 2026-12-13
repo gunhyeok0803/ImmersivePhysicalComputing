@@ -1,14 +1,6 @@
-# 비율 판정 시험 — 원래 값 규칙(v1 · v2)과 비율 규칙을 1 · 2 · 3차 데이터로 나란히 비교한다.
-# 실행: python learning/04-recording-distribution/check_ratio.py   ("트윈 (v3)" 줄 = 지금 posture-twin.html의 JUDGE)
-#
-# 비율 규칙 (위에서부터 먼저 걸리는 것):
-#   1) 4개 합 < S (또는 가장 큰 센서 < S) → 자리 비움   (사람이 없으면 값이 다 작아서 비율은 못 믿는다)
-#   2) 좌우 = 왼 허벅지 ÷ (왼+오른) < A    → 왼다리 꼬기 (올린 다리 쪽 허벅지가 뜬다)
-#      좌우 > B                           → 오른다리 꼬기
-#   3) 앞뒤 = 허벅지 둘 ÷ 4개 합 > C       → 걸터앉기   (엉덩이가 앞으로 나와 허벅지 쪽에 무게가 실린다)
-#   4) 나머지                              → 바른 자세
-# 기준값 S · A · B · C는 v1 · v2와 같은 방법으로 만든다: 회차 평균 범위 사이 빈 구간의 가운데.
-# 자리 비움은 두 방법을 비교한다: "합" = 4개 합, "최대" = 4개 중 가장 큰 값 (앉으면 허벅지 하나는 꼭 세게 눌린다).
+# 원래 값 규칙(v1 · v2)과 비율 규칙의 틀린 판정을 1 · 2 · 3차 측정 CSV로 비교한다. "트윈 (v3)" 줄 = 지금 posture-twin.html의 JUDGE.
+# 실행: python learning/04-recording-distribution/check_ratio.py
+# 기준값은 모두 같은 방법으로 만든다: 두 자세의 회차 평균 범위 사이 빈 구간의 가운데.
 import csv
 import os
 import re
@@ -16,10 +8,10 @@ import statistics as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS = {"1차": "2026-12-02_1st-test_1k.csv", "2차": "2026-12-04_trial2.csv", "3차": "2026-12-06_trial3.csv"}
-LABELS = ["good", "cross_left", "cross_right", "perch", "empty"]   # 1차의 lean(숙임)은 12/2에 뺀 자세라 쓰지 않는다
+LABELS = ["good", "cross_left", "cross_right", "perch", "empty"]   # 1차의 lean(숙임)은 뺀 자세라 쓰지 않는다
 NAMES = {"good": "바른 자세", "cross_left": "왼다리 꼬기", "cross_right": "오른다리 꼬기", "perch": "걸터앉기", "empty": "자리 비움"}
-RAW = {"v1": (2462, 2364, 1925), "v2": (1925, 2187, 1811)}          # 원래 값 기준 (왼 허벅지 · 오른 허벅지 · 오른 엉덩이)
-LONG = 25                                                           # 5초 = 0.2초 × 25개 (트윈 HOLD_MS, 12/8 10초 → 12/12 5초)
+RAW = {"v1": (2462, 2364, 1925), "v2": (1925, 2187, 1811)}          # 원래 값 규칙 기준값 (왼 허벅지 · 오른 허벅지 · 오른 엉덩이). v1 = 1차, v2 = 2차 측정으로 만듦
+LONG = 25                                                           # 5초 = 0.2초 × 25개 (트윈 HOLD_MS와 같음)
 
 
 def load(day):
@@ -44,19 +36,19 @@ def features(v):
 def judge_ratio(v, th):
     kind, s, a, b, c = th
     total, lr, fb, top = features(v)
-    if (total if kind == "합" else top) < s:
+    if (total if kind == "합" else top) < s:   # 사람이 없으면 값이 다 작아서 비율을 못 믿으므로 먼저 거른다
         return "empty"
-    if lr < a:
+    if lr < a:   # 다리를 올린 쪽 허벅지가 떠서 그쪽 비중이 작아진다
         return "cross_left"
     if lr > b:
         return "cross_right"
-    if fb > c:
+    if fb > c:   # 엉덩이가 앞으로 나와 허벅지 쪽에 무게가 실린다
         return "perch"
     return "good"
 
 
 def judge_raw(v, th):
-    """트윈 judgePosture()와 같은 규칙. 다리 꼬기는 낮은 허벅지 쪽으로 왼 · 오른을 나눈다."""
+    """원래 값 규칙. 다리 꼬기는 낮은 허벅지 쪽으로 왼 · 오른을 나눈다."""
     tl, tr, _, hr = v
     low_l, low_r = tl < th[0], tr < th[1]
     if low_l and low_r:
@@ -86,7 +78,8 @@ def middle(low_side, high_side):
 
 
 def make_ratio(data, kind):
-    """기준값 S · A · B · C를 주어진 날들의 회차 평균으로 만든다 (kind: 자리 비움을 "합"으로 볼지 "최대"로 볼지)."""
+    """기준값 S · A · B · C를 주어진 날들의 회차 평균으로 만든다.
+    kind: 자리 비움을 4개 "합"으로 볼지, 가장 큰 값 "최대"로 볼지 (앉으면 허벅지 하나는 꼭 세게 눌린다)."""
     tot, lr, fb = take_means(data, 0 if kind == "합" else 3), take_means(data, 1), take_means(data, 2)
     seated = tot["good"] + tot["cross_left"] + tot["cross_right"] + tot["perch"]
     s = middle(tot["empty"], seated)                                   # 자리 비움 vs 앉은 자세 전부
@@ -97,7 +90,7 @@ def make_ratio(data, kind):
 
 
 def check(takes, judge, th):
-    """오판 수 · 5초 넘게 이어진 오판이 있던 회차 · 오판 내용."""
+    """틀린 판정 수 · 전체 수 · 5초 넘게 이어진 틀린 판정이 있던 회차 수 · 틀린 판정 내용."""
     wrong = total = long_takes = 0
     what = {}
     for (lab, take), rows in sorted(takes.items()):
@@ -117,6 +110,18 @@ def check(takes, judge, th):
     return wrong, total, long_takes, what
 
 
+def longest_wrong(takes, judge, th):
+    """가장 길게 이어진 틀린 판정 (초)과 그 자세 · 회차."""
+    best, where = 0, None
+    for (lab, take), rows in sorted(takes.items()):
+        run = 0
+        for v in rows:
+            run = run + 1 if judge(v, th) != lab else 0
+            if run > best:
+                best, where = run, (lab, take)
+    return best * 0.2, where
+
+
 def show_th(name, th):
     if None in th:
         print(f"  {name}: 회차 평균이 겹쳐서 기준값을 못 만듦 {th}")
@@ -129,7 +134,7 @@ data = {day: load(day) for day in DAYS}
 cands = {}
 twin = re.search(r"const JUDGE = \{ top: ([\d.]+), lrLow: ([\d.]+), lrHigh: ([\d.]+), fb: ([\d.]+) \}",
                  open(os.path.join(HERE, "..", "..", "posture-twin.html"), encoding="utf-8").read())
-if twin:   # 지금 트윈에 들어 있는 기준값 (숫자를 한 곳에서만 고치려고 트윈에서 읽는다)
+if twin:   # 기준값은 트윈에서 읽는다 (숫자를 한 곳에서만 고치려고)
     cands["트윈 (v3)"] = ("최대",) + tuple(float(x) for x in twin.groups())
 for kind in ("합", "최대"):
     cands[f"비율({kind})-1차"] = make_ratio([data["1차"]], kind)
@@ -155,6 +160,12 @@ for name, judge, th in rows:
 
 print("\n오판 내용")
 print("\n".join(details) if details else "  없음")
+
+if "트윈 (v3)" in cands:   # 5초 유지보다 짧으면 화면 자세는 안 바뀐다
+    print("\n트윈 규칙에서 가장 길게 이어진 틀린 판정")
+    for day in DAYS:
+        sec, where = longest_wrong(data[day], judge_ratio, cands["트윈 (v3)"])
+        print(f"  {day}: {sec:.1f}초" + (f" ({NAMES[where[0]]} {where[1]}회째)" if where else ""))
 
 print("\n자세별 비율 (회차 평균 최저~최고)")
 for day in DAYS:

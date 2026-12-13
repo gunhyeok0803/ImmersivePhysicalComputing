@@ -1,6 +1,6 @@
-# 자세 한 번(30초) 기록: python record_take.py <CSV 파일> <자세> <회차> [COM 포트]
-# 자세: good · cross_left · cross_right · perch · empty
-# 보드에서 board_read30.py를 RAM으로 돌려 0.2초마다 4개 값을 받고, CSV 파일에 자세 · 회차를 붙여 쌓는다.
+# 자세 한 번(30초)을 CSV에 쌓는다: 보드에서 board_read30.py를 돌려 0.2초마다 센서 4개 값을 받고 자세 · 회차를 붙인다.
+# 실행: python learning/04-recording-distribution/record_take.py <CSV 파일> <자세> <회차> [COM 포트]
+#   자세: good · cross_left · cross_right · perch · empty
 import csv
 import os
 import subprocess

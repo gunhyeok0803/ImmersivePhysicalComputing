@@ -1,12 +1,6 @@
-# 결정 트리 비교 (12/11) — 짝 1차 피드백 "데이터셋 + 분류 모델"을 1 · 2 · 3차 기록으로 시험한다.
+# 1차 측정으로 학습한 결정 트리(기준값을 스스로 고른다)와 트윈 규칙(비율 v3)의 틀린 판정을 1 · 2 · 3차 측정 CSV로 비교한다.
 # 실행: python learning/04-recording-distribution/check_tree.py   (scikit-learn 필요: pip install scikit-learn)
-#
-# 지금 트윈 규칙(비율 v3)은 기준값을 내가 1차 회차 평균의 빈 구간 가운데로 정했다.
-# 결정 트리는 같은 1차 기록을 주면 기준값을 스스로 고른다 → 1차로 학습, 2 · 3차로 시험해서 트윈 규칙과 나란히 본다.
-#   트리(비율): 트윈과 같은 값 3개 = 가장 큰 센서 · 왼쪽 비중(왼 허벅지 ÷ 두 허벅지) · 앞쪽 비중(두 허벅지 ÷ 네 곳)
-#   트리(원래 값): 센서 4개 값 그대로
-# 깊이는 4까지 (자세 5개를 가르는 데 최소 4번 나눠야 한다). 0.2초 값 하나하나가 학습 · 시험 단위.
-# 맨 아래는 학습 데이터를 늘린 경우: 1 · 2차로 학습하고 3차로 시험.
+# 트리(비율)는 트윈과 같은 값 3개, 트리(원래 값)는 센서 4개 값으로 0.2초 값 하나하나를 학습한다.
 import csv
 import os
 import re
@@ -15,7 +9,7 @@ from sklearn.tree import DecisionTreeClassifier, export_text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS = {"1차": "2026-12-02_1st-test_1k.csv", "2차": "2026-12-04_trial2.csv", "3차": "2026-12-06_trial3.csv"}
-LABELS = ["good", "cross_left", "cross_right", "perch", "empty"]   # 1차의 lean(숙임)은 12/2에 뺀 자세라 쓰지 않는다
+LABELS = ["good", "cross_left", "cross_right", "perch", "empty"]   # 1차의 lean(숙임)은 뺀 자세라 쓰지 않는다
 NAMES = {"good": "바른 자세", "cross_left": "왼다리 꼬기", "cross_right": "오른다리 꼬기", "perch": "걸터앉기", "empty": "자리 비움"}
 LONG = 50                                                           # 10초 = 0.2초 × 50개
 
@@ -39,7 +33,7 @@ def ratio_features(v):
 
 twin = re.search(r"const JUDGE = \{ top: ([\d.]+), lrLow: ([\d.]+), lrHigh: ([\d.]+), fb: ([\d.]+) \}",
                  open(os.path.join(HERE, "..", "..", "posture-twin.html"), encoding="utf-8").read())
-TOP, LR_LOW, LR_HIGH, FB = (float(x) for x in twin.groups())   # 지금 트윈 기준값을 트윈에서 그대로 읽는다
+TOP, LR_LOW, LR_HIGH, FB = (float(x) for x in twin.groups())   # 기준값은 트윈에서 읽는다
 
 
 def judge_twin(v):
@@ -56,7 +50,7 @@ def judge_twin(v):
 
 
 def check(rows, judge):
-    """오판 수 · 0.2초 값 수 · 10초 넘게 이어진 오판이 있던 회차 수 · 오판 내용."""
+    """틀린 판정 수 · 0.2초 값 수 · 10초 넘게 이어진 틀린 판정이 있던 회차 수 · 틀린 판정 내용."""
     wrong = long_takes = 0
     what, run, best, cur = {}, 0, {}, None
     for lab, take, v in rows:
@@ -78,6 +72,7 @@ data = {day: load(day) for day in DAYS}
 train = data["1차"]
 y = [lab for lab, _, _ in train]
 
+# 깊이 4: 자세 5개를 가르려면 최소 4번 나눠야 한다
 tree_ratio = DecisionTreeClassifier(max_depth=4, random_state=0).fit([ratio_features(v) for _, _, v in train], y)
 tree_raw = DecisionTreeClassifier(max_depth=4, random_state=0).fit([v for _, _, v in train], y)
 judges = {

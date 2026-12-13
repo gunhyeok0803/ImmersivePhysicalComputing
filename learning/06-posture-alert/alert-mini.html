@@ -51,7 +51,7 @@
 <script>
 const FIRST_ALERT_MS = 10 * 1000;   // 첫 알림: 나쁜 자세가 이만큼 이어지면 (시연 10초)
 const REPEAT_MS = 3 * 60 * 1000;    // 재알림: 마지막 알림부터 이만큼 지나면 (3분)
-const POSTURES = [                  // 트윈 judgePosture()의 결과 4가지와 같은 이름
+const POSTURES = [                  // 판정 결과. 트윈과 달리 다리 꼬기를 왼 · 오른으로 나누지 않는다
   { key: 'good', name: '바른 자세', bad: false },
   { key: 'cross', name: '다리 꼬기', bad: true },
   { key: 'perch', name: '걸터앉기', bad: true },
@@ -59,10 +59,10 @@ const POSTURES = [                  // 트윈 judgePosture()의 결과 4가지�
 ];
 const $ = id => document.getElementById(id);
 
-// ── 알림 로직: 판정 결과 이름 하나를 받는다. 트윈에서는 showSeat()가 0.2초마다 부르면 된다 ──
-let badSince = null;      // 나쁜 자세 전체: 처음 나온 시각 → 알림 시점을 정한다 (없으면 null)
+// ── 알림 로직: 판정 결과 이름 하나를 받는다 (트윈에서는 showSeat()가 0.2초마다 부른다) ──
+let badSince = null;      // 나쁜 자세가 처음 나온 시각 → 알림 시점을 정한다 (없으면 null)
 let badKey = null;        // 지금 나쁜 자세 종류 ('cross' 또는 'perch', 없으면 null)
-let postureSince = null;  // 지금 자세: 이 종류가 시작된 시각 → 경고 문구에 보인다 (없으면 null)
+let postureSince = null;  // 지금 종류가 시작된 시각 → 경고 문구에 쓴다 (없으면 null)
 let lastAlertAt = null;   // 마지막으로 알림을 띄운 시각 (없으면 null)
 function updateAlert(key) {
   const now = Date.now();
@@ -80,7 +80,7 @@ function updateAlert(key) {
   const badMs = now - badSince, postureMs = now - postureSince;
   if (badMs < FIRST_ALERT_MS) return;                                  // 아직 10초가 안 됨 (전체 시간 기준)
   const text = `${posture.name} 자세가 ${formatTime(postureMs)} 이어졌어요. 바르게 앉아 주세요.`;
-  $('warning').textContent = text;          // 화면 경고: 10초가 넘으면 늘 지금 자세 이름 · 지금 자세 시간으로 갱신 (권한과 상관없음)
+  $('warning').textContent = text;          // 화면 경고는 알림 권한과 상관없이 매번 갱신
   $('warning').hidden = false;
   if (lastAlertAt !== null && now - lastAlertAt < REPEAT_MS) return;   // 마지막 알림에서 3분이 안 됨
   lastAlertAt = now;
@@ -145,7 +145,7 @@ function formatTime(ms) {                           // 경고 문구용: 12초, 
   return s < 60 ? `${s}초` : `${Math.floor(s / 60)}분 ${s % 60}초`;
 }
 function log(msg) {
-  const t = new Date().toTimeString().slice(0, 8);   // 19:52:36
+  const t = new Date().toTimeString().slice(0, 8);   // 시:분:초
   $('log').textContent = `${t}  ${msg}\n` + $('log').textContent;
 }
 document.addEventListener('visibilitychange', () => log(document.hidden ? '탭이 뒤로 감' : '탭이 앞으로 옴'));

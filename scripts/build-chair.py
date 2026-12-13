@@ -1,5 +1,6 @@
-"""Run in Blender. Reconstruct a lightweight chair using room_Chair.spz as reference.
-This is a visual reconstruction, not a dimensionally calibrated scan conversion.
+"""트윈 의자 모델을 만드는 Blender 스크립트. assets/posture-chair.glb와 source/posture-chair.blend를 만든다.
+실행: Blender의 Scripting 탭에서 이 파일을 열고 Run Script (다른 PC에서는 ROOT를 저장소 폴더로 바꾼다).
+내 의자 스캔을 보고 모양을 맞춘 모델이라 치수는 대략이다.
 """
 import bpy
 import math
@@ -72,7 +73,7 @@ def tube(name, points, radius, mat, parent, cyclic=False):
     o=bpy.data.objects.new(name,c);scene.collection.objects.link(o)
     return finish(o,name,mat,parent)
 
-# Five radial feet and paired caster wheels stay still when the seat swivels.
+# 다리 5개 · 바퀴 · 가스 실린더는 Base에, 좌석부터 위는 Swivel에 붙인다
 for i in range(5):
     a=2*math.pi*i/5+.3
     x,y=.305*math.cos(a),.305*math.sin(a)
@@ -90,7 +91,7 @@ box('Seat cushion',(0,-.054,.50),(.485,.46,.08),fabric,upper,.037)
 rod('Adjustment stalk',(.09,0,.428),(.26,-.035,.405),.009,black,upper)
 box('Height paddle',(.27,-.04,.405),(.075,.037,.018),black,upper,.008)
 
-# Curved backrest follows the visible lumbar bulge in the user's scan.
+# 등받이: 스캔에서 보이는 허리 쪽 볼록한 곡선을 따른다 (테두리 + 망사)
 def back(t,u):
     width=.202 + .018*t - .012*math.sin(math.pi*t)
     return (u*width, .18+.08*t-.04*math.sin(math.pi*t)+.016*u*u, .55+.49*t)
@@ -115,7 +116,7 @@ for side in [-1,1]:
     box('Arm pad %d'%side,(x,-.045,.715),(.068,.275,.018),fabric,upper,.009)
 
 rod('Headrest neck',(0,.29,1.0),(0,.31,1.115),.021,ivory,upper)
-# Rounded rectangular headrest with open mesh center.
+# 머리 받침: 모서리가 둥근 사각 틀 + 가운데 망사
 hp=[]
 for cx,cz,start in [(.115,1.19,0),(-.115,1.19,90),(-.115,1.105,180),(.115,1.105,270)]:
     for i in range(9):
@@ -147,7 +148,7 @@ except TypeError:pass
 scene.cycles.samples=24
 scene.render.resolution_x=900;scene.render.resolution_y=1000;scene.render.resolution_percentage=100
 scene.render.film_transparent=True
-# Export only the model; preserve the user's original scene in the .blend.
+# glb에는 의자만 내보내고, .blend에는 원래 장면도 함께 저장한다
 bpy.ops.object.select_all(action='DESELECT')
 for obj in [root,*root.children_recursive]:obj.select_set(True)
 bpy.context.view_layer.objects.active=root

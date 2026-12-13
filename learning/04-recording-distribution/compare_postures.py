@@ -1,8 +1,5 @@
-# ④ 미니 프로젝트 — 자세별 범위 비교 표
-# 실행: python learning/04-recording-distribution/compare_postures.py [CSV 경로]
-# 1) 자세 · 센서마다 회차 평균 5개의 최저~최고(범위)를 보여 주고
-# 2) 자세 두 개씩 짝지어, 센서마다 범위가 겹치는지(빈 구간이 있는지) 계산한다.
-#    빈 구간이 가장 넓은 센서와 그 가운데 값(기준값 후보)을 짝마다 한 줄로 보여 준다.
+# 자세별 범위 비교 표: 자세 · 센서마다 회차 평균의 최저~최고, 자세 두 개마다 빈 구간이 가장 넓은 센서와 그 가운데 값(기준값 후보).
+# 실행: python learning/04-recording-distribution/compare_postures.py [CSV 경로]   (없으면 1차 측정 CSV)
 import csv
 import os
 import sys

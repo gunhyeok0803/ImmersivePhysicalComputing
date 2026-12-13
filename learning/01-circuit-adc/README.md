@@ -22,7 +22,7 @@
 | 거꾸로 설명에서 지적받은 것 | Claude가 짚은 것<br>· 빠진 것: 왜 올라가는지 — 3.3V가 FSR과 1kΩ에 나뉘어 걸림 (분압). 핀 전압 = 3.3V × 1kΩ ÷ (FSR 저항 + 1kΩ). FSR 저항이 작아지면 1kΩ 쪽 몫이 커져 핀 전압이 올라감. 안 누르면 FSR 저항이 아주 커서 거의 0V<br>· 빠진 것: 전압이 숫자가 되는 것 — ESP32 ADC가 0~약 3.1V를 0~4095로 바꿈 (ATTN_11DB). 그 위는 전부 4095 |
 | 배운 뒤 내 설명 (그림 포함) | 1. 센서를 누르면 ADC 숫자가 커지는 이유 -> 센서를 누르면 FSR의 저항이 작아지고, 그래서 ADC 핀의 전압이 올라간다. |
 | 내 프로젝트에 남긴 결정 · 이유 | · 아래쪽 저항 10kΩ → 6.8kΩ → 1kΩ — 앉으면 값이 4095에 붙어 자세를 구분할 수 없어서 1kΩ로 바꿨다.<br>· 센서 핀 GPIO 1 · 3 · 5 · 7 — Wi-Fi를 쓰는 동안에는 ADC2 핀을 쓸 수 없어서 ADC1 핀으로 골랐다. |
-| 직접 만든 것 | [read_sensors.py](read_sensors.py) (센서 4개 읽기) · [esp32/main.py](../../esp32/main.py) (코드 작성: Claude Code) · 배선 사진은 [00-setup](../00-setup/hardware-setup.md) |
+| 직접 만든 것 | [read_sensors.py](read_sensors.py) (센서 4개 읽기) · [esp32/main.py](../../esp32/main.py) (코드 작성: Claude Code) · [6.8kΩ 시험 CSV](../04-recording-distribution/2026-12-01_1st-test_6k8-trial.csv) (앉으면 4095에 붙음) |
 
 ## 캡처
 
@@ -30,6 +30,6 @@
 |---|---|---|---|
 | 1 | 시작 전 설명 3줄 (AI 없이 쓴 것) | [2026-11-01_1-before.png](2026-11-01_1-before.png) | ✅ |
 | 2 | 힌트를 요청하고 받은 장면 | [2026-11-01_2-hint.png](2026-11-01_2-hint.png) | ✅ |
-| 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | [2026-11-22_read-4.png](../00-setup/2026-11-22_read-4.png) (센서 4개 숫자 출력) | ✅ |
+| 3 | 미니 프로젝트 결과 + Claude 코드 리뷰 | [2026-11-22_read-4.png](2026-11-22_read-4.png) (센서 4개 숫자 출력) | ✅ |
 | 4 | 거꾸로 설명 + 지적받은 부분 | [2026-12-12_4-teachback.png](2026-12-12_4-teachback.png) | ✅ |
 | 5 | 본 프로젝트에 넣은 결과 (화면 · 영상) | [2026-12-10_twin-board-good.jpg](../../evidence/2026-12-10_twin-board-good.jpg) | ✅ |

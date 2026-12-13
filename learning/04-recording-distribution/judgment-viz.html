@@ -28,7 +28,7 @@
   .ann { height: 40px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 13px; color: var(--color-zinc-gray); }
   .ann a { text-decoration: none; }
 
-  /* 머리: 트윈 첫 화면의 검은 카드 · 아래 meta 줄을 줄여 쓴다 */
+  /* 머리: 트윈 첫 화면의 검은 카드 */
   .head { margin: 0 8px; border-radius: var(--radius-cards); background: var(--color-carbon-black); color: var(--color-paper-white); padding: 48px 40px 32px; }
   .head .check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
   .head h1 { font-size: var(--text-heading-lg); line-height: 1.13; letter-spacing: -.015em; font-weight: 400; margin-top: 14px; max-width: 760px; }
@@ -147,8 +147,7 @@
       <li><a href="2026-12-04_trial2.csv">2026-12-04_trial2.csv</a> · 2차, 아크릴 받침</li>
       <li><a href="2026-12-06_trial3.csv">2026-12-06_trial3.csv</a> · 3차, 아크릴 받침</li>
       <li><a href="sitting-dist.csv">sitting-dist.csv</a> · 평소 값 분포 (<a href="sitting_summary.py">sitting_summary.py</a>가 만듦, 원래 로그는 앉은 시각이 담겨 안 올림)</li>
-      <li><a href="check_ratio.py">check_ratio.py</a> · 같은 오판 수를 파이썬으로 계산</li>
-      <li><a href="judgment-trials.md">judgment-trials.md</a> · 시행 기록 · 기준값을 만든 방법</li>
+      <li><a href="check_ratio.py">check_ratio.py</a> · 기준값을 만들고 같은 오판 수를 파이썬으로 계산</li>
     </ul></div>
     <div><span>그림 방식</span><ul>
       <li>자세별 방석 지도: Lee · Jiang, <a href="https://doi.org/10.3390/engproc2025108039" target="_blank" rel="noopener">Smart Cushion System Based on Machine Learning and Pressure Sensing</a>, Eng. Proc. 108(1) 39, 2025 (FSR406 9개 · 자세별 히트맵)</li>
@@ -158,8 +157,9 @@
 </div></div>
 
 <script type="module">
-// Observable Plot: 공식 문서(Getting started)의 ESM + CDN 방식
-import * as Plot from 'https://esm.sh/@observablehq/plot@0.6.19?deps=d3@7.9.2';   // 버전 고정: Plot 0.6.19 · d3 7.9.2
+// 1 · 2 · 3차 측정 CSV에 트윈 판정(v3)을 돌려 틀린 판정을 그리고, sitting-dist.csv(평소 기록) 값 분포를 함께 그린다. 기준값은 posture-twin.html의 JUDGE에서 읽는다.
+// 그림: Observable Plot, 공식 문서(Getting started)의 ESM + CDN 방식 (버전 고정)
+import * as Plot from 'https://esm.sh/@observablehq/plot@0.6.19?deps=d3@7.9.2';
 
 // ── 데이터 파일 · 자세 · 센서 · 기준값 ──
 const DAYS = [
@@ -167,12 +167,11 @@ const DAYS = [
   { key: 'd2', name: '2차', date: '12/4', note: '아크릴 받침', file: '2026-12-04_trial2.csv', symbol: 'square' },
   { key: 'd3', name: '3차', date: '12/6', note: '아크릴 받침', file: '2026-12-06_trial3.csv', symbol: 'diamond' },
 ];
-// 평소 값 분포 (12/10 사용자: 1~3차만이 아니라 평소 자세 기록도 합쳐서): sitting-dist.csv 한 줄 = { session, step, lo, hi, count }.
-// 정답이 없어서 오판에는 안 센다 — 평소 기록의 삐 정답은 내 판단이라 애매한 자세에서 틀릴 수 있어 쓰지 않는다 (12/10 사용자)
+// 평소 값 분포: sitting-dist.csv 한 줄 = { session, step, lo, hi, count }. 삐 정답은 애매한 자세에서 틀릴 수 있어 틀린 판정에는 안 센다.
 let LIVE = [];
 const liveTotal = () => LIVE.filter(d => d.step === 'top').reduce((s, d) => s + d.count, 0);   // ① 단계에는 모든 값이 온다
 const liveSessions = () => [...new Set(LIVE.map(d => d.session))].map(s => { const m = s.match(/^\d{4}-(\d{2})-(\d{2})_s(\d+)$/); return m ? `${+m[1]}/${+m[2]}${+m[3] > 1 ? ` (${m[3]})` : ''}` : s; }).join(' · ');
-const POSTURES = [   // 1차의 lean(숙임)은 12/2에 뺀 자세라 읽지 않는다
+const POSTURES = [   // 1차의 lean(숙임)은 뺀 자세라 읽지 않는다
   { key: 'good', name: '바른 자세' }, { key: 'cross_left', name: '왼다리 꼬기' }, { key: 'cross_right', name: '오른다리 꼬기' },
   { key: 'perch', name: '걸터앉기' }, { key: 'empty', name: '자리 비움' },
 ];
@@ -181,19 +180,19 @@ const SENSORS = [   // CSV 순서 = 보드 PINS [1, 7, 3, 5]
   { key: 'thighL', name: '왼 허벅지', side: '왼쪽', row: '허벅지' }, { key: 'thighR', name: '오른 허벅지', side: '오른쪽', row: '허벅지' },
   { key: 'hipL', name: '왼 엉덩이', side: '왼쪽', row: '엉덩이' }, { key: 'hipR', name: '오른 엉덩이', side: '오른쪽', row: '엉덩이' },
 ];
-const V1 = { thighL: 2462, thighR: 2364, hipR: 1925 };                 // 원래 값 규칙 (12/6까지 트윈)
+const V1 = { thighL: 2462, thighR: 2364, hipR: 1925 };                 // 원래 값 규칙 (1차 측정으로 만든 기준값)
 let V3 = { top: 2304, lrLow: 0.362, lrHigh: 0.608, fb: 0.658 };       // 비율 규칙 = 트윈 JUDGE (트윈에서 다시 읽는다)
-const LONG = 25;                                                      // 5초 = 0.2초 × 25개 (트윈 HOLD_MS, 12/8 10초 → 12/12 5초)
+const LONG = 25;                                                      // 5초 = 0.2초 × 25개 (트윈 HOLD_MS와 같음)
 const C = { coral: '#fc5f2b', carbon: '#18181b', zinc: '#71717a', ash: '#a1a1aa', mist: '#e4e4e7', fog: '#f4f4f5', white: '#ffffff' };
 const STYLE = { background: 'transparent', color: C.carbon, fontFamily: 'var(--font-nb-international-pro)', fontSize: '11px', overflow: 'visible' };
 const $ = id => document.getElementById(id);
 
-// ── 판정 (트윈 judgePosture() · check_ratio.py와 같다: 다리 꼬기는 왼 · 오른을 따로 판정한다) ──
+// ── 판정 (트윈 judgePosture() · check_ratio.py와 같다) ──
 function features([tl, tr, hl, hr]) {
   const t = tl + tr, total = t + hl + hr;
   return { top: Math.max(tl, tr, hl, hr), lr: t ? tl / t : 0.5, fb: total ? t / total : 0 };
 }
-function judge3(v, J = V3) {   // = 트윈 judgePosture()
+function judge3(v, J = V3) {
   const f = features(v);
   if (f.top < J.top) return 'empty';           // ① 가장 큰 센서도 약하면 자리 비움
   if (f.lr < J.lrLow) return 'cross_left';     // ② 왼쪽 힘 비중이 작으면 왼다리 꼬기
@@ -226,7 +225,7 @@ function parseCSV(text, day) {
   return rows;
 }
 
-// 오판 수 · 5초 넘게 이어진 오판이 있던 회차 수 (check_ratio.py check()와 같다)
+// 틀린 판정 수 · 5초 넘게 이어진 틀린 판정이 있던 회차 수 (check_ratio.py check()와 같다)
 function check(rows, judged) {
   let wrong = 0, longTakes = 0, run = 0, best = 0, prev = null;
   for (const r of rows) {
@@ -265,7 +264,7 @@ function drawCount() {
   ].map(([k, b, p]) => `<div><div class="k">${k}</div><b>${b}</b><p>${p}</p></div>`).join('');
 }
 
-// ── 머리: 시행별 오판 ──
+// ── 머리: 시행별 틀린 판정 ──
 function drawKpi() {
   $('kpi').innerHTML = loaded().map(d => {
     const a = check(d.rows, r => r.j3), b = check(d.rows, r => r.j1);

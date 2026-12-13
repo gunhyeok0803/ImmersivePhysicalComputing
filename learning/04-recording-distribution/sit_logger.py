@@ -1,16 +1,6 @@
-"""평소 앉은 로그 기록기 (12/7, sitting-log-plan.md 1~3절).
-
-보드가 EMQX 클라우드로 0.2초마다 보내는 방석 값 4개를 PC에서 구독해 받는 즉시 CSV에 쓴다.
-5~15분마다 무작위로 삐가 울리면 자세를 고치지 말고 지금 자세 버튼을 누른다 (정답 표시).
-판정은 파일에만 쓰고 창에는 보여 주지 않는다 (보이면 자세를 고치게 됨). 트윈 화면도 닫아 둔다.
-
-준비: 같은 폴더 emqx_account.py에 MQTT_USER · MQTT_PASSWORD를 직접 넣는다
-      (트윈 연결 칸에 넣는 클라우드 계정과 같아도 됨. .gitignore로 GitHub에 안 올라감)
-실행: python learning/04-recording-distribution/sit_logger.py
-      python learning/04-recording-distribution/sit_logger.py --note "후드 · 오후 · 아크릴" --minutes 20   (20분 시험)
-저장: sitting/YYYY-MM-DD_sN_frames.csv (값) · sitting/YYYY-MM-DD_sN_marks.csv (삐 · 정답 · 일어남 · 끊김)
-      sitting/ 폴더는 앉은 시각(생활 패턴)이 담겨 GitHub에 올리지 않는다 (계획 6절)
-종료: 창 닫기 (또는 --minutes가 지나면 저절로)
+"""평소 기록: 보드가 EMQX 클라우드로 0.2초마다 보내는 방석 값 4개와 트윈 판정(v3 칸)을 sitting/YYYY-MM-DD_sN_frames.csv에, 삐 · 정답 · 일어남 · 끊김을 _marks.csv에 쓴다.
+실행: python learning/04-recording-distribution/sit_logger.py [--note "메모"] [--minutes 20]   (먼저 같은 폴더 emqx_account.py에 MQTT_USER · MQTT_PASSWORD를 넣는다)
+sitting/ 폴더와 emqx_account.py는 앉은 시각 · 계정이 담겨 .gitignore로 올리지 않는다. 끝낼 때는 창을 닫는다.
 """
 import argparse
 import json
@@ -36,7 +26,7 @@ TRUTH = [("good", "바른 자세"), ("cross_left", "왼다리 꼬기"), ("cross_
 
 
 def load_judge():
-    # 트윈 posture-twin.html의 const JUDGE 줄을 그대로 읽는다 (check_ratio.py와 같은 방법) → 트윈과 같은 판정
+    # 기준값은 트윈 posture-twin.html의 JUDGE에서 읽는다 → 트윈과 같은 판정
     html = open(os.path.join(HERE, "..", "..", "posture-twin.html"), encoding="utf-8").read()
     m = re.search(r"const JUDGE = \{ top: ([\d.]+), lrLow: ([\d.]+), lrHigh: ([\d.]+), fb: ([\d.]+) \}", html)
     if not m:
@@ -46,7 +36,7 @@ def load_judge():
 
 
 def judge(seat, th):
-    # 트윈 judgePosture()와 같은 순서: 자리 비움 → 다리 꼬기 왼 · 오른 → 걸터앉기 → 바른 자세
+    # 트윈 judgePosture()와 같은 규칙
     thigh_l, thigh_r, hip_l, hip_r = seat
     if max(seat) < th["top"]:
         return "empty"
@@ -159,10 +149,10 @@ def main():
         client.connect_async("broker.emqx.io", 1883, keepalive=30)
     client.loop_start()
 
-    # ── 창: 정답 버튼 4개 + 일어남. 판정은 보여 주지 않는다 ──
+    # ── 창: 정답 버튼 4개 + 일어남. 판정은 보이지 않는다 (보이면 자세를 고치게 된다) ──
     root = tk.Tk()
     root.title("앉은 기록")
-    root.attributes("-topmost", True)   # 항상 위
+    root.attributes("-topmost", True)
     root.resizable(False, False)
     status = tk.Label(root, text="연결 중…", width=34, anchor="w", padx=8, pady=6)
     status.pack(fill="x")

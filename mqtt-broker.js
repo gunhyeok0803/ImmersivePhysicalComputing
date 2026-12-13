@@ -1,9 +1,8 @@
-/* 공개 / 클라우드(EMQX Serverless) 브로커 선택 — posture-twin.html에서 쓴다.
-   배포 주소 · 사용자 이름은 이 기기(localStorage)에 기억한다. 비밀번호는 "이 기기에 비밀번호 저장"을 켰을 때만 저장하고,
-   코드와 GitHub에는 넣지 않는다. */
+/* 공개 / 클라우드(EMQX Serverless) 브로커 선택 (posture-twin.html에서 쓴다)
+   배포 주소 · 사용자 이름은 이 기기 localStorage에 기억한다. 비밀번호는 "이 기기에 비밀번호 저장"을 켰을 때만 저장하고 코드 · GitHub에는 넣지 않는다 */
 (() => {
   const PUBLIC_URL = 'wss://broker.emqx.io:8084/mqtt';
-  const CLOUD_HOST = 'd67192c0.ala.asia-southeast1.emqxsl.com';   // 내 EMQX Serverless 배포 주소 (주소는 공개돼도 괜찮다)
+  const CLOUD_HOST = 'd67192c0.ala.asia-southeast1.emqxsl.com';   // EMQX Serverless 배포 주소 (공개돼도 괜찮다)
   const KEY = 'khu_broker';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const store = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 기억하기는 편의 기능 */ } };
