@@ -6,7 +6,7 @@
 
 - 트윈: https://gunhyeok0803.github.io/ImmersivePhysicalComputing/posture-twin.html
 - 보드 없이 보기: https://gunhyeok0803.github.io/ImmersivePhysicalComputing/posture-twin.html?sim
-- 시연 영상: (촬영 후 링크)
+- 시연 영상: [`evidence/2026-12-13_demo-video.mp4`](evidence/2026-12-13_demo-video.mp4) (1분 7초, 왼쪽 실제로 앉은 모습 · 오른쪽 트윈 화면)
 - ESP32 소스: [`esp32/main.py`](esp32/main.py)
 - 단계별 사진 · 캡처: [`evidence/`](evidence/README.md)
 
